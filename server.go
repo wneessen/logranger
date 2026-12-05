@@ -189,7 +189,7 @@ func (s *Server) processMessage(logMessage parsesyslog.LogMsg) {
 			if !rule.Regexp.MatchString(logMessage.Message.String()) {
 				continue
 			}
-			if rule.HostMatch != nil && !rule.HostMatch.MatchString(logMessage.Hostname) {
+			if rule.HostMatch != nil && !rule.HostMatch.MatchString(logMessage.Hostname()) {
 				continue
 			}
 			matchGroup := rule.Regexp.FindStringSubmatch(logMessage.Message.String())
